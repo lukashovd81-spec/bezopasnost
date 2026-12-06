@@ -103,7 +103,7 @@
         как выбрать огнетушитель, что делать при утечке газа, как собрать план эвакуации.</p>
         <div class="meta">24 урока · 120 вопросов · 58 страниц</div>
         <div class="price">1 490 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="dom" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -113,7 +113,7 @@
         замёрз или попал в грозу. Сигналы бедствия и ожидание помощи.</p>
         <div class="meta">12 уроков · 60 вопросов · 26 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="pohod" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -123,7 +123,7 @@
         кровотечения, удушье, реанимация, ожоги, переохлаждение.</p>
         <div class="meta">12 уроков · 60 вопросов · 29 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="pomoshch" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -133,7 +133,7 @@
         ребёнок, разговор о безопасности без запугивания.</p>
         <div class="meta">12 уроков · 60 вопросов · 29 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="deti" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -143,7 +143,7 @@
         безопасные платежи, защита детей и пожилых.</p>
         <div class="meta">12 уроков · 60 вопросов · 25 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="cifra" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -153,7 +153,7 @@
         колодец и септик, зимовка и консервация.</p>
         <div class="meta">12 уроков · 60 вопросов · 25 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="dacha" href="#buy">Купить</a>
       </div>
 
       <div class="card">
@@ -163,7 +163,7 @@
         переохлаждение, обратное течение, дети у воды, лодка и жилет.</p>
         <div class="meta">12 уроков · 60 вопросов · 25 страниц</div>
         <div class="price">990 ₽</div>
-        <a class="btn" href="#buy">Купить</a>
+        <a class="btn" data-pay="voda" href="#buy">Купить</a>
       </div>
 
     </div>
@@ -180,19 +180,19 @@
         <td><b>Полный сборник</b></td>
         <td>Все 7 пособий в одной книге, 207 страниц, ответы в конце</td>
         <td class="price">3 000 ₽ <s>7 430 ₽</s></td>
-        <td><a class="btn" href="#buy">Взять</a></td>
+        <td><a class="btn" data-pay="sbornik" href="#buy">Взять</a></td>
       </tr>
       <tr>
         <td><b>Сборник + тетради</b></td>
         <td>Сборник с ответами и семь тетрадей без ответов — для занятий</td>
         <td class="price">4 490 ₽ <s>11 130 ₽</s></td>
-        <td><a class="btn" href="#buy">Взять</a></td>
+        <td><a class="btn" data-pay="sbornik-tetradi" href="#buy">Взять</a></td>
       </tr>
       <tr>
         <td><b>Дом + Дача</b></td>
         <td>Два самых объёмных пособия про жильё</td>
         <td class="price">2 190 ₽ <s>2 480 ₽</s></td>
-        <td><a class="btn" href="#buy">Взять</a></td>
+        <td><a class="btn" data-pay="dom-dacha" href="#buy">Взять</a></td>
       </tr>
     </table>
   </div>
@@ -261,8 +261,9 @@
       сотрудникам, тем, кто ходит в походы редко и хочет освежить правила.</p></details>
 
     <details><summary>В каком формате я получу материалы?</summary>
-      <p>PDF, свёрстанный под чтение с телефона и печать на A4. Скачивается сразу после оплаты,
-      доступ остаётся у вас.</p></details>
+      <p>PDF, свёрстанный под чтение с телефона и печать на A4. Файлы приходят письмом
+      в течение рабочего дня после оплаты. Ссылка не истекает — материалы остаются у вас,
+      скачайте и сохраните на телефон или компьютер.</p></details>
 
     <details><summary>Чем пособие отличается от рабочей тетради?</summary>
       <p>Содержание одинаковое. В пособии ответы к заданиям с пояснениями — для самостоятельного
@@ -291,9 +292,12 @@
 <footer>
   <div class="wrap">
     <div id="buy"></div>
-    <p style="margin-top:0"><b style="color:#fff">Как купить.</b> Оставьте заявку на почту
-    <a href="mailto:lukashov-d@yandex.ru">lukashov-d@yandex.ru</a> с названием комплекта —
-    пришлём ссылку на оплату и файлы.</p>
+    <p style="margin-top:0"><b style="color:#fff">Как купить.</b> Нажмите «Купить» у нужного
+    комплекта — откроется страница оплаты картой или через СБП. После оплаты пришлите чек
+    на <a href="mailto:lukashov-d@yandex.ru">lukashov-d@yandex.ru</a>, файлы отправим
+    в ответ в течение рабочего дня.</p>
+    <p style="margin-top:0;color:#87a0b4;font-size:14px">Чек об оплате приходит автоматически
+    от платёжного сервиса — он нужен для отчётности, сохраните его.</p>
     <p id="free"><b style="color:#fff">Чек-листы.</b> Напишите «чек-листы» на ту же почту —
     пришлём бесплатный PDF.</p>
     <p class="disclaimer" style="color:#6f8aa3">
@@ -304,7 +308,8 @@
       <b style="color:#cfe0ee">Продавец:</b> «Лаборатория безопасности», плательщик налога
       на профессиональный доход, ИНН 422316128357.
       Место нахождения: г. Прокопьевск, Кемеровская область.
-      Связь: <a href="mailto:lukashov-d@yandex.ru" style="color:#cfe0ee">lukashov-d@yandex.ru</a>.
+      Связь: <a href="mailto:lukashov-d@yandex.ru" style="color:#cfe0ee">lukashov-d@yandex.ru</a>,
+      телефон <a href="tel:+79996480460" style="color:#cfe0ee" id="tel">+7 (999) 648-04-60</a>.
       Полные сведения о продавце (фамилия, имя, отчество) и адрес для направления
       претензий предоставляются по запросу на этот e-mail в течение одного рабочего дня.
       <br>
@@ -316,5 +321,32 @@
   </div>
 </footer>
 
+<script>
+/* ===== ССЫЛКИ НА ОПЛАТУ ROBOKASSA =====
+   Вставьте ссылку напротив каждого товара.
+   Пока строка пустая — кнопка ведёт на почту (прежний способ).
+   Пример: "https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=lab-bez&OutSum=990&InvId=0&SignatureValue=..." */
+const PAY = {
+  "dom":             "",
+  "pohod":           "",
+  "pomoshch":        "",
+  "deti":            "",
+  "cifra":           "",
+  "dacha":           "",
+  "voda":            "",
+  "sbornik":         "",
+  "sbornik-tetradi": "",
+  "dom-dacha":       ""
+};
+
+document.querySelectorAll('[data-pay]').forEach(function (a) {
+  var url = PAY[a.dataset.pay];
+  if (url) {
+    a.href = url;
+    a.removeAttribute('data-pay');
+    a.setAttribute('rel', 'noopener');
+  }
+});
+</script>
 </body>
 </html>
