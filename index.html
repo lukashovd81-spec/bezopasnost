@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория безопасности — практические пособия по безопасности</title>
+<style>
+  :root{
+    --navy:#0f2a43; --teal:#124a4a; --orange:#f0803b; --cream:#faf6ee;
+    --ink:#1a1a1a; --muted:#5a6672; --line:#e3e7ec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+       color:var(--ink);line-height:1.6;background:#fff}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  header{background:var(--navy);color:#fff;padding:64px 0 72px}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);
+          margin-bottom:18px;font-weight:600}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 18px;font-weight:800}
+  .sub{font-size:clamp(15px,2.4vw,19px);color:#cfe0ee;max-width:640px;margin:0 0 30px}
+  .facts{display:flex;flex-wrap:wrap;gap:26px;font-size:14px;color:#9fb8cd}
+  .facts b{color:#fff;font-size:22px;display:block;line-height:1.2}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.4vw,30px);color:var(--navy);margin:0 0 10px;font-weight:800}
+  .lead{color:var(--muted);max-width:680px;margin:0 0 32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;
+        display:flex;flex-direction:column}
+  .card .tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);
+             font-weight:700;margin-bottom:8px}
+  .card h3{margin:0 0 8px;font-size:18px;color:var(--navy);line-height:1.3}
+  .card p{margin:0 0 14px;font-size:14px;color:var(--muted);flex:1}
+  .card .meta{font-size:13px;color:#8a949e;margin-bottom:14px}
+  .price{font-size:24px;font-weight:800;color:var(--navy)}
+  .price s{font-size:15px;color:#a8b2bc;font-weight:400;margin-left:8px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;
+       padding:13px 22px;border-radius:8px;font-weight:700;font-size:15px;text-align:center}
+  .btn:hover{background:#d96b28}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn.ghost:hover{background:var(--cream)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td b{color:var(--navy)}
+  .free{background:var(--cream);border-radius:12px;padding:26px;display:flex;gap:22px;
+        align-items:center;flex-wrap:wrap;border:1px solid #f0e2cd}
+  .free h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+  .free p{margin:0;color:var(--muted);font-size:14px;max-width:520px}
+  .free > div:first-child{flex:1;min-width:240px}
+  .note{border-left:3px solid var(--teal);background:#f6fafb;padding:16px 20px;
+        font-size:14px;color:#33414d;border-radius:0 8px 8px 0}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:15px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:'+';color:var(--orange);font-weight:800;margin-right:10px}
+  details[open] summary::before{content:'−'}
+  details p{color:var(--muted);font-size:14px;margin:12px 0 0 22px}
+  footer{background:var(--navy);color:#8fa9bf;padding:40px 0;font-size:13px}
+  footer a{color:#cfe0ee}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:20px}
+
+  /* таблица комплектов: на телефоне превращается в карточки */
+  @media (max-width:640px){
+    table, tbody, tr, td{display:block;width:100%}
+    table tr:first-child{display:none}          /* строка заголовков не нужна */
+    table tr{border:1px solid var(--line);border-radius:12px;
+             padding:16px 18px;margin-bottom:14px;background:#fff}
+    table td{border:none;padding:0}
+    table td:nth-child(2){font-size:14px;color:var(--muted);margin:6px 0 12px}
+    table td:nth-child(3){margin-bottom:12px}
+    table td:last-child .btn{display:block;width:100%}
+    .price{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Лаборатория безопасности · практические пособия · PDF</div>
+    <h1>Безопасность в быту:<br>то, что нужно знать до, а не после</h1>
+    <p class="sub">Шесть курсов о доме, походе, первой помощи, детях, цифровой гигиене и даче.
+    Короткие уроки, разбор типовых ошибок, задания с ответами и пояснениями.</p>
+    <div class="facts">
+      <div><b>84</b>урока</div>
+      <div><b>420</b>вопросов с ответами</div>
+      <div><b>184</b>страницы в полном сборнике</div>
+      <div><b>0</b>воды и запугивания</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <p class="lead">Каждое пособие — самостоятельная книга. Можно взять одно или всё сразу.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="tag">Дом</div>
+        <h3>Безопасность дома и в офисе</h3>
+        <p>Пожар, газ, электричество, вода и готовность к авариям. Почему решают первые минуты,
+        как выбрать огнетушитель, что делать при утечке газа, как собрать план эвакуации.</p>
+        <div class="meta">24 урока · 120 вопросов · 58 страниц</div>
+        <div class="price">1 490 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Поход</div>
+        <h3>Безопасность в походе</h3>
+        <p>Маршрут и группа, снаряжение, вода и еда, темп и погода. Что делать, если потерялся,
+        замёрз или попал в грозу. Сигналы бедствия и ожидание помощи.</p>
+        <div class="meta">12 уроков · 60 вопросов · 26 страниц</div>
+        <div class="price">990 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Помощь</div>
+        <h3>Первая помощь до приезда скорой</h3>
+        <p>Пошаговый разбор без медицинского образования: оценка обстановки, вызов скорой,
+        кровотечения, удушье, реанимация, ожоги, переохлаждение.</p>
+        <div class="meta">12 уроков · 60 вопросов · 29 страниц</div>
+        <div class="price">990 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Дети</div>
+        <h3>Ребёнок в безопасности</h3>
+        <p>Дом, улица и дорога. Окна и падения, химия и лекарства, плита и ожоги, потерявшийся
+        ребёнок, разговор о безопасности без запугивания.</p>
+        <div class="meta">12 уроков · 60 вопросов · 29 страниц</div>
+        <div class="price">990 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Цифра</div>
+        <h3>Цифровая гигиена</h3>
+        <p>Схемы мошенничества, фишинг, пароли и двухфакторная защита, что делать при взломе,
+        безопасные платежи, защита детей и пожилых.</p>
+        <div class="meta">12 уроков · 60 вопросов · 25 страниц</div>
+        <div class="price">990 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Дача</div>
+        <h3>Дача и загородный дом</h3>
+        <p>Печь и дымоход, угарный газ, газовый баллон, электричество в СНТ, генератор,
+        колодец и септик, зимовка и консервация.</p>
+        <div class="meta">12 уроков · 60 вопросов · 25 страниц</div>
+        <div class="price">990 ₽</div>
+        <a class="btn" href="#buy">Купить</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Комплекты</h2>
+    <p class="lead">Если берёте больше одного — выгоднее собрать комплект.</p>
+    <table>
+      <tr><th>Комплект</th><th>Что входит</th><th>Цена</th><th></th></tr>
+      <tr>
+        <td><b>Полный сборник</b></td>
+        <td>Все 6 пособий в одной книге, 184 страницы, ответы в конце</td>
+        <td class="price">3 000 ₽ <s>6 440 ₽</s></td>
+        <td><a class="btn" href="#buy">Взять</a></td>
+      </tr>
+      <tr>
+        <td><b>Сборник + тетради</b></td>
+        <td>Сборник с ответами и шесть тетрадей без ответов — для занятий</td>
+        <td class="price">4 490 ₽ <s>10 040 ₽</s></td>
+        <td><a class="btn" href="#buy">Взять</a></td>
+      </tr>
+      <tr>
+        <td><b>Дом + Дача</b></td>
+        <td>Два самых объёмных пособия про жильё</td>
+        <td class="price">2 190 ₽ <s>2 480 ₽</s></td>
+        <td><a class="btn" href="#buy">Взять</a></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="free">
+      <div>
+        <h3>Шесть чек-листов — бесплатно</h3>
+        <p>Проверка квартиры за 30 минут, сборы в поход, карманная памятка до приезда скорой,
+        обход дома с ребёнком, настройка цифровой защиты за вечер, подготовка дачи к сезону.</p>
+      </div>
+      <a class="btn ghost" href="#free">Забрать PDF</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Как это устроено</h2>
+    <p class="lead">Не мотивация и не «10 лайфхаков». Разбор с проверкой.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Короткий урок</h3>
+        <p>Три-пять абзацев по делу. Цель урока, текст, блок «Главное из урока». Читается за 7–10 минут.</p>
+      </div>
+      <div class="card">
+        <h3>Задания с пояснениями</h3>
+        <p>Пять вопросов после каждого урока. В пособии — ответы с объяснением, почему именно так.
+        В тетради — без ответов, чтобы проверять себя честно.</p>
+      </div>
+      <div class="card">
+        <h3>Можно применить сегодня</h3>
+        <p>Каждый урок заканчивается тем, что можно проверить или сделать: найти кран, проверить
+        тягу, включить двухфакторную защиту.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:28px">
+      <b>Чего здесь нет.</b> Никаких обещаний «гарантированной безопасности», удостоверений
+      о квалификации и медицинских назначений. Материалы информационные: они не заменяют
+      инструктаж, проектную документацию и консультацию специалиста.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>О материалах</h2>
+    <div class="note">
+      Материалы подготовлены как самостоятельный независимый проект. Они не являются
+      официальными материалами какой-либо образовательной организации, не утверждены ею
+      и не заменяют обучение, проводимое в установленном порядке. Это информационные
+      пособия для самостоятельного изучения.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+
+    <details><summary>Кому подойдёт?</summary>
+      <p>Взрослым без специальной подготовки: владельцам квартир и дач, родителям, офисным
+      сотрудникам, тем, кто ходит в походы редко и хочет освежить правила.</p></details>
+
+    <details><summary>В каком формате я получу материалы?</summary>
+      <p>PDF, свёрстанный под чтение с телефона и печать на A4. Скачивается сразу после оплаты,
+      доступ остаётся у вас.</p></details>
+
+    <details><summary>Чем пособие отличается от рабочей тетради?</summary>
+      <p>Содержание одинаковое. В пособии ответы к заданиям с пояснениями — для самостоятельного
+      изучения. В тетради ответов нет и есть место для записи — для занятий и самопроверки.</p></details>
+
+    <details><summary>Это заменяет обучение по охране труда?</summary>
+      <p>Нет. Обучение по охране труда и пожарной безопасности проводится организациями
+      с соответствующей аккредитацией. Эти пособия — информационные материалы.</p></details>
+
+    <details><summary>Можно печатать?</summary>
+      <p>Да, для личного использования печатайте сколько нужно. Передавать файлы
+      или печатные копии другим людям нельзя.</p></details>
+
+    <details><summary>Что если материал не подойдёт?</summary>
+      <p>Напишите в течение 7 дней после покупки — вернём деньги. Условия возврата описаны
+      в оферте.</p></details>
+
+    <details><summary>Насколько актуальны данные?</summary>
+      <p>Материалы опираются на действующие правила и проверяются при обновлении. Нормативы
+      и региональные требования меняются — в спорных ситуациях ориентируйтесь на требования
+      местных служб.</p></details>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div id="buy"></div>
+    <p style="margin-top:0"><b style="color:#fff">Как купить.</b> Оставьте заявку на почту
+    <a href="mailto:lukashov-d@yandex.ru">lukashov-d@yandex.ru</a> с названием комплекта —
+    пришлём ссылку на оплату и файлы.</p>
+    <p id="free"><b style="color:#fff">Чек-листы.</b> Напишите «чек-листы» на ту же почту —
+    пришлём бесплатный PDF.</p>
+    <p class="disclaimer" style="color:#6f8aa3">
+      Материалы носят информационный характер и не заменяют инструктаж по охране труда,
+      проектную документацию, обследование оборудования и консультацию специалиста.
+      При угрозе жизни звоните 101 или 112.
+      <br><br>
+      <b style="color:#cfe0ee">Продавец:</b> «Лаборатория безопасности», плательщик налога
+      на профессиональный доход, ИНН 422316128357.
+      Место нахождения: г. Прокопьевск, Кемеровская область.
+      Связь: <a href="mailto:lukashov-d@yandex.ru" style="color:#cfe0ee">lukashov-d@yandex.ru</a>.
+      Полные сведения о продавце (фамилия, имя, отчество) и адрес для направления
+      претензий предоставляются по запросу на этот e-mail в течение одного рабочего дня.
+      <br>
+      <a href="oferta.pdf" style="color:#cfe0ee">Публичная оферта</a> ·
+      <a href="politika.html" style="color:#cfe0ee">Политика обработки персональных данных</a>
+    </p>
+    <p style="color:#6f8aa3;font-size:12px">© 2026 «Лаборатория безопасности».
+    Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>
